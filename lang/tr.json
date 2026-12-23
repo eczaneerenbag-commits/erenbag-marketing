@@ -1,0 +1,20 @@
+{
+    "An invitation has already been sent to this email address.": "Bu e-posta adresine zaten davet gönderildi.",
+    "Invitation cancelled.": "Davet iptal edildi.",
+    "Invitation sent.": "Davet gönderildi.",
+    "Member removed.": "Çalışan ekipten çıkarıldı.",
+    "Member role updated.": "Rol güncellendi.",
+    "Password updated.": "Şifre güncellendi.",
+    "Profile updated.": "Profil güncellendi.",
+    "Team created.": "İşletme oluşturuldu.",
+    "Team deleted.": "İşletme silindi.",
+    "Team updated.": "İşletme güncellendi.",
+    "The team name does not match.": "İşletme adı eşleşmiyor.",
+    "The team owner cannot be removed.": "İşletme sahibi ekipten çıkarılamaz.",
+    "This invitation has already been accepted.": "Bu davet zaten kabul edildi.",
+    "This invitation has expired.": "Bu davetin süresi dolmuş.",
+    "This invitation was sent to a different email address.": "Bu davet başka bir e-posta adresine gönderildi.",
+    "This team name is reserved and cannot be used.": "Bu ad ayrılmış, kullanılamaz.",
+    "This user is already a member of the team.": "Bu kişi zaten ekipte.",
+    "You left the team \":name\"": "\":name\" işletmesinden ayrıldın"
+}
