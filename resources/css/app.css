@@ -1,0 +1,228 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-sans:
+        'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+    --font-display:
+        'Space Grotesk', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    /* Bağbot marka renkleri: bg-menekse, text-mercan, bg-gece ... */
+    --color-gece: #16142e;
+    --color-gece-2: #23204a;
+    --color-menekse: #6c5cff;
+    --color-menekse-koyu: #4b3fd6;
+    --color-menekse-acik: #a99fff;
+    --color-mercan: #ff7759;
+    --color-mercan-koyu: #c2432a;
+    --color-kagit: #f7f6fb;
+    --color-sis: #efedf7;
+    --color-yildiz: #f2a316;
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Duruma göre yüzeyler (rozetler, uyarı kutuları) */
+    --color-vurgu: var(--vurgu);
+    --color-vurgu-yazi: var(--vurgu-yazi);
+    --color-uyari-zemin: var(--uyari-zemin);
+    --color-uyari-yazi: var(--uyari-yazi);
+    --color-basari-zemin: var(--basari-zemin);
+    --color-basari-yazi: var(--basari-yazi);
+}
+
+/* Açık tema: kâğıt zemin, gece yazı, menekşe vurgu */
+:root {
+    --background: #f7f6fb;
+    --foreground: #16142e;
+    --card: #ffffff;
+    --card-foreground: #16142e;
+    --popover: #ffffff;
+    --popover-foreground: #16142e;
+    --primary: #6c5cff;
+    --primary-foreground: #ffffff;
+    --secondary: #efedf7;
+    --secondary-foreground: #16142e;
+    --muted: #efedf7;
+    --muted-foreground: #5e5b7a;
+    --accent: #efedf7;
+    --accent-foreground: #4b3fd6;
+    --destructive: #c2432a;
+    --destructive-foreground: #c2432a;
+    --border: #e3e0f0;
+    --input: #d6d2e8;
+    --ring: #6c5cff;
+    --chart-1: #6c5cff;
+    --chart-2: #ff7759;
+    --chart-3: #4b3fd6;
+    --chart-4: #f2a316;
+    --chart-5: #a99fff;
+    --radius: 14px;
+    --sidebar: #ffffff;
+    --sidebar-foreground: #16142e;
+    --sidebar-primary: #6c5cff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #efedf7;
+    --sidebar-accent-foreground: #4b3fd6;
+    --sidebar-border: #e3e0f0;
+    --sidebar-ring: #6c5cff;
+    --vurgu: #ffe9e3;
+    --vurgu-yazi: #a8361f;
+    --uyari-zemin: #fff4dc;
+    --uyari-yazi: #8a5a00;
+    --basari-zemin: #e3f6ec;
+    --basari-yazi: #1d6b43;
+}
+
+/* Koyu tema: gece zemin, menekşe yüzeyler, mercan uyarı */
+.dark {
+    --background: #0f0e22;
+    --foreground: #edebfa;
+    --card: #1a1838;
+    --card-foreground: #edebfa;
+    --popover: #1a1838;
+    --popover-foreground: #edebfa;
+    --primary: #6c5cff;
+    --primary-foreground: #ffffff;
+    --secondary: #23204a;
+    --secondary-foreground: #edebfa;
+    --muted: #23204a;
+    --muted-foreground: #aba8cc;
+    --accent: #2a2659;
+    --accent-foreground: #c9c2ff;
+    --destructive: #ff7759;
+    --destructive-foreground: #ff9a82;
+    --border: #2e2a5e;
+    --input: #3a3570;
+    --ring: #8f82ff;
+    --chart-1: #8f82ff;
+    --chart-2: #ff7759;
+    --chart-3: #c9c2ff;
+    --chart-4: #f2a316;
+    --chart-5: #5b4cf2;
+    --sidebar: #141230;
+    --sidebar-foreground: #edebfa;
+    --sidebar-primary: #6c5cff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #23204a;
+    --sidebar-accent-foreground: #edebfa;
+    --sidebar-border: #2e2a5e;
+    --sidebar-ring: #8f82ff;
+    --vurgu: #3a1e24;
+    --vurgu-yazi: #ffab97;
+    --uyari-zemin: #3a2e12;
+    --uyari-yazi: #ffd27a;
+    --basari-zemin: #12352a;
+    --basari-yazi: #7fe0b0;
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-feature-settings: 'cv11', 'ss01';
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+}
+
+/* Bölüm üst etiketi: SORUN, ÇÖZÜM ... */
+@utility ust-etiket {
+    @apply font-display text-xs font-medium tracking-[0.18em] text-mercan-koyu uppercase dark:text-mercan;
+}
+
+@utility kart {
+    @apply rounded-[var(--radius)] border border-border bg-card text-card-foreground shadow-[0_1px_0_rgba(22,20,46,0.04)];
+}
+
+@utility dugme {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display text-sm font-semibold transition focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility dugme-ana {
+    @apply dugme bg-primary text-primary-foreground hover:bg-menekse-koyu;
+}
+
+@utility dugme-mercan {
+    @apply dugme bg-mercan text-gece hover:brightness-95;
+}
+
+@utility dugme-cizgi {
+    @apply dugme border border-border bg-card text-foreground hover:bg-muted;
+}
+
+@utility alan {
+    @apply w-full rounded-xl border border-input bg-card px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/25 focus:outline-none;
+}
+
+@utility alan-etiket {
+    @apply mb-1.5 block text-sm font-medium text-foreground;
+}
+
+/* Hareketi azalt tercihi */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,77 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* Bağbot yönetim paneli: kâğıt zemin, gece kenar çubuğu, yuvarlak düğmeler. Açık ve koyu temayla uyumlu. */
+:root {
+    --bb-gece: #16142e;
+    --bb-menekse: #6c5cff;
+    --bb-mercan: #ff7759;
+}
+
+.fi-body {
+    background: #f7f6fb;
+}
+
+.dark .fi-body {
+    background: #0f0e22;
+}
+
+.fi-sidebar {
+    background: var(--bb-gece);
+}
+
+.fi-sidebar .fi-sidebar-group-label,
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item-icon {
+    color: #c9c6e6;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn,
+.fi-sidebar .fi-sidebar-item-btn:hover {
+    background: #23204a;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    color: #fff;
+}
+
+.fi-sidebar-header {
+    background: var(--bb-gece);
+    box-shadow: none;
+    border-bottom: 1px solid #2e2a5e;
+}
+
+.fi-btn {
+    border-radius: 999px;
+}
+
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-stats-overview-stat {
+    border-radius: 18px;
+}
+
+.fi-badge {
+    border-radius: 999px;
+}
+
+/* Yorum kartı (onay kuyruğu) */
+.bb-yorum {
+    border-radius: 14px;
+    padding: 14px 16px;
+    background: #efedf7;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.dark .bb-yorum {
+    background: #23204a;
+}
+
+.bb-yildiz {
+    color: #f2a316;
+    letter-spacing: 2px;
+}
