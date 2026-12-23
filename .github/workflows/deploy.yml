@@ -1,0 +1,112 @@
+name: yayina-al
+
+# main dalına her push'ta testler geçerse sunucuya yayınlar.
+# Gerekli GitHub Secrets (Settings → Secrets and variables → Actions):
+#   SUNUCU_HOST   örn. 185.x.x.x
+#   SUNUCU_KULLANICI   örn. deploy
+#   SUNUCU_SSH_ANAHTARI   deploy kullanıcısının özel anahtarı (yalnız bu iş için üretilmiş)
+#   SUNUCU_SSH_PORT   (isteğe bağlı, varsayılan 22)
+#   UYGULAMA_URL   örn. https://erenbag-marketing.com
+# Sunucudaki .env elle oluşturulur, bu iş akışı ona dokunmaz.
+
+on:
+  workflow_run:
+    workflows: [testler]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yayina-al
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment: canli
+    env:
+      HEDEF: /var/www/erenbag-marketing
+
+    steps:
+      - name: Kodu al
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      - name: PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, intl, bcmath, gd, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Üretim paketini hazırla
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader --no-progress --no-scripts
+          npm ci
+          npm run build
+          rm -rf node_modules tests .github
+          tar -czf /tmp/surum.tar.gz --exclude=.git --exclude=.env --exclude='storage/logs/*' .
+
+      - name: SSH anahtarı
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "${{ secrets.SUNUCU_SSH_ANAHTARI }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -p "${{ secrets.SUNUCU_SSH_PORT || 22 }}" "${{ secrets.SUNUCU_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Yükle ve etkinleştir
+        env:
+          SSH: ssh -p ${{ secrets.SUNUCU_SSH_PORT || 22 }} ${{ secrets.SUNUCU_KULLANICI }}@${{ secrets.SUNUCU_HOST }}
+        run: |
+          SURUM=$(date +%Y%m%d%H%M%S)
+          scp -P "${{ secrets.SUNUCU_SSH_PORT || 22 }}" /tmp/surum.tar.gz "${{ secrets.SUNUCU_KULLANICI }}@${{ secrets.SUNUCU_HOST }}:/tmp/surum-$SURUM.tar.gz"
+          $SSH "bash -s" <<KOMUT
+          set -euo pipefail
+          cd "$HEDEF"
+          mkdir -p "surumler/$SURUM"
+          tar -xzf "/tmp/surum-$SURUM.tar.gz" -C "surumler/$SURUM"
+          rm "/tmp/surum-$SURUM.tar.gz"
+          # Kalıcı dosyalar: .env ve storage tüm sürümlerde ortak
+          rm -rf "surumler/$SURUM/storage"
+          ln -s "$HEDEF/ortak/storage" "surumler/$SURUM/storage"
+          ln -s "$HEDEF/ortak/.env" "surumler/$SURUM/.env"
+          cd "surumler/$SURUM"
+          php artisan storage:link --force
+          php artisan migrate --force
+          php artisan filament:assets
+          php artisan optimize
+          cd "$HEDEF"
+          echo "\$(readlink -f guncel 2>/dev/null || true)" > onceki
+          ln -sfn "surumler/$SURUM" guncel.yeni && mv -Tf guncel.yeni guncel
+          sudo /usr/bin/systemctl reload php8.4-fpm
+          php guncel/artisan queue:restart
+          # Son 5 sürüm kalsın
+          ls -1dt surumler/* | tail -n +6 | xargs -r rm -rf
+          KOMUT
+
+      - name: Sağlık kontrolü (başarısızsa geri al)
+        env:
+          SSH: ssh -p ${{ secrets.SUNUCU_SSH_PORT || 22 }} ${{ secrets.SUNUCU_KULLANICI }}@${{ secrets.SUNUCU_HOST }}
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsS --max-time 10 "${{ secrets.UYGULAMA_URL }}/up" > /dev/null; then
+              echo "Sağlıklı"; exit 0
+            fi
+            sleep 5
+          done
+          echo "Sağlık kontrolü başarısız, önceki sürüme dönülüyor"
+          $SSH "cd $HEDEF && test -s onceki && ln -sfn \"\$(cat onceki)\" guncel && sudo /usr/bin/systemctl reload php8.4-fpm && php guncel/artisan queue:restart"
+          exit 1
