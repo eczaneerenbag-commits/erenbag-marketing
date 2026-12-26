@@ -16,9 +16,10 @@ import { sektorler } from '@/lib/icerik';
         <section class="mx-auto max-w-7xl space-y-16 px-5 py-16 lg:px-8">
             <article
                 v-for="(s, i) in sektorler"
+                :id="s.kod.replace('_', '-')"
                 :key="s.kod"
                 :class="[
-                    'grid items-center gap-10 lg:grid-cols-2',
+                    'grid scroll-mt-24 items-center gap-10 lg:grid-cols-2',
                     i % 2 ? 'lg:[&>img]:order-2' : '',
                 ]"
             >

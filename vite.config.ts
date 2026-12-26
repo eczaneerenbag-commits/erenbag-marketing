@@ -69,6 +69,7 @@ export default defineConfig({
             'composer.json',
             'resources/js/components/ui/*',
             'resources/views/mail/*',
+            'araclar/*/dist/**',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],

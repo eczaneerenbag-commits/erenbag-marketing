@@ -1,5 +1,6 @@
 <?php
 
+use App\Moduller\Site\Seo;
 use App\Moduller\Teklif\Models\TeklifTalebi;
 use App\Moduller\Yasal\Models\YasalMetin;
 use Database\Seeders\YasalMetinSeeder;
@@ -87,3 +88,12 @@ test('kaynak alanına bilinmeyen anahtar eklenemez', function () {
         'kaynak' => ['utm_source' => 'x', 'zararli' => '<script>'],
     ])->assertSessionHasErrors('kaynak');
 });
+
+test('SEO başlıkları ve açıklamaları arama sınırlarına sığar', function (string $rota) {
+    [$baslik, $aciklama] = Seo::SAYFALAR[$rota];
+
+    expect(mb_strlen($baslik.' | Erenbağ Marketing'))->toBeLessThanOrEqual(65)
+        ->and(mb_strlen($aciklama))->toBeLessThanOrEqual(160);
+
+    $this->get(route($rota))->assertSee('<title>'.e($baslik), false);
+})->with('vitrin sayfaları');

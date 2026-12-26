@@ -14,13 +14,13 @@ class Seo
 {
     /** Vitrin sayfaları: rota adı → [başlık, açıklama] */
     public const SAYFALAR = [
-        'home' => ['Google’da büyü, Bağbot gece gündüz baksın', 'Google İşletme Profili yönetimi: yorum takibi, kötü yorum uyarısı, yanıt taslakları, fotoğraf ve gönderi paylaşımı, haftalık rapor. Sandıklı’dan yerel ekip.'],
-        'vitrin.bagbot' => ['Bağbot: Google profil asistanı', 'Bağbot Google İşletme Profilini 7/24 izler, yorumlara yanıt taslağı hazırlar, kötü yorumda anında e-posta gönderir. Onayın olmadan hiçbir şey yayınlanmaz.'],
-        'vitrin.paketler' => ['Paketler', 'Başlangıç, Profesyonel ve İşletme + Site paketleri. İşletmene özel teklif al; yıllık peşin ödemede Google + Instagram stant seti hediye.'],
-        'vitrin.sektorler' => ['Sektörler', 'Kaplıca ve otel, restoran ve kafe, kuaför ve klinik, müteahhit ve emlak işletmeleri için Google profil yönetimi.'],
-        'vitrin.sss' => ['Sıkça sorulan sorular', 'Bağbot nasıl çalışır, profilime nasıl erişiyorsunuz, Google kuralları, sözleşme ve ödeme hakkında sorular.'],
-        'vitrin.teklif' => ['Teklif al', 'İşletmene özel teklif ve ücretsiz Google profil analizi için formu doldur, 1 iş günü içinde dönelim.'],
-        'vitrin.analiz' => ['Ücretsiz profil analizi', 'Google İşletme Profilini ücretsiz inceleyelim: puan, yorum, fotoğraf, bilgi eksikleri ve rakipler.'],
+        'home' => ['Google İşletme Profili Yönetimi · Afyon', 'Afyonkarahisar ve Sandıklı’daki işletmeler için Google yorum yönetimi, kötü yorum uyarısı, yanıt taslağı, fotoğraf ve haftalık rapor.'],
+        'vitrin.bagbot' => ['Google Yorum Yönetimi ve Yanıt Asistanı', 'Bağbot Google yorumlarını 7/24 izler, kötü yorumda anında e-posta gönderir ve yanıt taslağı hazırlar. Onayın olmadan hiçbir şey yayınlanmaz.'],
+        'vitrin.paketler' => ['Google Profil Yönetimi Paketleri', 'Başlangıç, Profesyonel ve İşletme + Site paketleri. İşletmene özel teklif al; yıllık peşin ödemede QR + NFC stant seti hediye.'],
+        'vitrin.sektorler' => ['Otel, Kafe, Usta ve Emlak İçin Google Profili', 'Termal otel, restoran ve kafe, kuaför ve klinik, müteahhit ve emlak işletmeleri için Google İşletme Profili yönetimi.'],
+        'vitrin.sss' => ['Sık Sorulan Sorular', 'Bağbot nasıl çalışır, profilime nasıl erişiyorsunuz, Google kuralları, sözleşme ve ödeme hakkında sorular ve cevaplar.'],
+        'vitrin.teklif' => ['Teklif Al: Google Profil ve Yorum Yönetimi', 'İşletmene özel teklif ve ücretsiz Google profil analizi için formu doldur, 1 iş günü içinde dönelim.'],
+        'vitrin.analiz' => ['Ücretsiz Google İşletme Profili Analizi', 'Google İşletme Profilini ücretsiz inceleyelim: puan, yorum, fotoğraf, eksik bilgiler ve rakipler. 1 iş gününde e-postanda.'],
     ];
 
     /** @return array{baslik: string, aciklama: string, gorsel: string, canonical: string, tur: string, noindex: bool, jsonld: list<array<string, mixed>>} */
