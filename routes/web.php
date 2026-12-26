@@ -4,6 +4,7 @@ use App\Http\Controllers\Teams\TeamInvitationController;
 use App\Moduller\Abonelik\Http\AbonelikController;
 use App\Moduller\Google\Http\GoogleBaglantiController;
 use App\Moduller\Icerik\Http\IcerikController;
+use App\Moduller\Icerik\Http\KisaVideoController;
 use App\Moduller\Isletme\Http\IsletmeAyarController;
 use App\Moduller\Panel\Http\IsletmeGerekli;
 use App\Moduller\Panel\Http\OzetController;
@@ -56,6 +57,8 @@ Route::middleware(['auth', 'verified', IsletmeGerekli::class])->prefix('panel')-
         Route::post('{tur}/{id}/onayla', 'onayla')->where('tur', 'gonderi|fotograf')->name('icerik.onayla');
         Route::post('{tur}/{id}/reddet', 'reddet')->where('tur', 'gonderi|fotograf')->name('icerik.reddet');
     });
+
+    Route::get('kisa-video', KisaVideoController::class)->name('video');
 
     Route::get('raporlar', [RaporController::class, 'index'])->name('raporlar');
     Route::get('raporlar/pdf', [RaporController::class, 'pdf'])->name('raporlar.pdf');

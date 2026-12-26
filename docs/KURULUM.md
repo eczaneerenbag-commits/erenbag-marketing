@@ -13,7 +13,7 @@ VS Code'u **yönetici olarak çalıştırma**; Herd ve npm normal kullanıcıyla
 
 ## 2. Projeyi al
 
-GitHub Desktop → *Clone repository* → `erenbag-marketing`. Konum olarak Herd'in park klasörünü seç (varsayılan `C:\Users\<sen>\Herd`). Herd klasör adını alan adı yapar: `http://erenbag-marketing.test`.
+GitHub Desktop → _Clone repository_ → `erenbag-marketing`. Konum olarak Herd'in park klasörünü seç (varsayılan `C:\Users\<sen>\Herd`). Herd klasör adını alan adı yapar: `http://erenbag-marketing.test`.
 
 ## 3. İlk kurulum
 
@@ -79,10 +79,10 @@ GitHub Desktop'ta değişiklik listesinde `.env`, `database.sqlite` ya da `vendo
 
 ## Sık karşılaşılan sorunlar
 
-| Belirti | Çözüm |
-|---|---|
-| `Vite manifest not found` | `npm run build` (ya da `npm run dev` açık olmalı) |
+| Belirti                          | Çözüm                                             |
+| -------------------------------- | ------------------------------------------------- |
+| `Vite manifest not found`        | `npm run build` (ya da `npm run dev` açık olmalı) |
 | `could not find driver (sqlite)` | Herd → PHP → uzantılarda `pdo_sqlite` açık olmalı |
-| Composer "requires php ^8.4" | Herd'de PHP 8.4'ü seç, terminali yeniden aç |
-| Sayfa eski görünüyor | `php artisan optimize:clear` |
-| Bellek hatası (PHPStan) | `vendor/bin/phpstan analyse --memory-limit=1G` |
+| Composer "requires php ^8.4"     | Herd'de PHP 8.4'ü seç, terminali yeniden aç       |
+| Sayfa eski görünüyor             | `php artisan optimize:clear`                      |
+| Bellek hatası (PHPStan)          | `vendor/bin/phpstan analyse --memory-limit=1G`    |

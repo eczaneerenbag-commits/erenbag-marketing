@@ -11,20 +11,23 @@ app/
     Isletme/       İşletme kurulumu (müşteri + sahibine davet), panel ayarları
     Google/        Business Profile istemcisi (gerçek / sahte), OAuth bağlantısı
     Yorum/         Yorum senkronu, yanıt taslağı (Claude / şablon), onay akışı
-    Icerik/        Gönderi ve fotoğraf: onay → planlama → yayın
+    Icerik/        Gönderi ve fotoğraf: onay → planlama → yayın; panelde kısa video sayfası
     Rapor/         Günlük performans, dönem özeti, profil sağlığı, haftalık PDF
     Yonlendirme/   Kısa link /r/{kod}, QR ve NFC stand sayaçları
     Abonelik/      Paket, abonelik, tahsilat (havale), hatırlatmalar
-    Teklif/        Vitrin teklif / ücretsiz analiz formu
+    Teklif/        Vitrin teklif / ücretsiz analiz formu (UTM kaynağıyla)
     Bildirim/      Alıcı kuralları ve tüm e-posta bildirimleri
     Panel/         Müşteri paneli: işletme seçimi (IsletmeGerekli), özet
     Yonetim/       admin:yap, ekip:yap komutları
   Filament/        Yönetim paneli: modüllerin akışlarını çağırır, kural yazmaz
   Http/, Actions/  Başlangıç kiti (Fortify, ekip/davet, ayarlar)
 resources/js/
+  lib/shorts       Kısa video motoru (tuval + WebCodecs/MP4), panel ve stüdyo ortak
   pages/vitrin     Tanıtım sitesi
   pages/panel      Müşteri paneli
   components/      marka/, vitrin/, panel/ + başlangıç kiti bileşenleri
+araclar/
+  shorts-studyosu  Ajansın tek dosyalık video stüdyosu (npm run studyo:derle)
 ```
 
 `tests/Unit/MimariTest.php` sınırları korur: modüller `App\Filament`'e bağımlı olamaz, modül controller'ları doğrudan `DB` sorgusu yazamaz, komutlar `Command`'dan türer.
@@ -33,11 +36,11 @@ resources/js/
 
 Başlangıç kitindeki **Team = işletme**. `is_personal` ekipler işletme sayılmaz (`Team::isletme()` kapsamı).
 
-| Rol | Panelde yapabildiği |
-|---|---|
+| Rol                    | Panelde yapabildiği                                  |
+| ---------------------- | ---------------------------------------------------- |
 | İşletme sahibi (owner) | Her şey: yanıt/içerik onayı, ayarlar, çalışan daveti |
-| Yönetici (admin) | Sahiple aynı |
-| Çalışan (member) | Görüntüler; onaylayamaz, içerik ekleyemez |
+| Yönetici (admin)       | Sahiple aynı                                         |
+| Çalışan (member)       | Görüntüler; onaylayamaz, içerik ekleyemez            |
 
 `User::onaylayabilir(Team)` tek yetki kapısıdır. Ajans ekibi (`is_ekip`) ve tam yönetici (`is_admin`) her işletme adına onay verebilir; yalnız `is_admin` kullanıcıları yönetebilir.
 
@@ -59,21 +62,21 @@ Sahip/yönetici eklerse doğrudan **planlandı**; ajans eklerse **onay bekliyor*
 
 ## Zamanlanmış görevler (`routes/console.php`)
 
-| Komut | Zaman |
-|---|---|
-| bagbot:yorumlari-cek | 5 dakikada bir |
-| bagbot:icerik-yayinla | 5 dakikada bir |
-| bagbot:taslak-hatirlat | saatlik |
-| bagbot:performans-cek | 06:00 |
-| bagbot:gunluk-ozet | 08:30 |
-| bagbot:haftalik-rapor | Pazartesi 07:00 (PDF ekli) |
-| bagbot:tahsilat-kontrol | 09:00 |
+| Komut                   | Zaman                      |
+| ----------------------- | -------------------------- |
+| bagbot:yorumlari-cek    | 5 dakikada bir             |
+| bagbot:icerik-yayinla   | 5 dakikada bir             |
+| bagbot:taslak-hatirlat  | saatlik                    |
+| bagbot:performans-cek   | 06:00                      |
+| bagbot:gunluk-ozet      | 08:30                      |
+| bagbot:haftalik-rapor   | Pazartesi 07:00 (PDF ekli) |
+| bagbot:tahsilat-kontrol | 09:00                      |
 
 ## Sürücüler
 
-| Değişken | Değerler | Not |
-|---|---|---|
-| `GOOGLE_SURUCU` | `sahte` / `google` | Canlıda her zaman gerçek istemci kullanılır |
+| Değişken            | Değerler            | Not                                                                  |
+| ------------------- | ------------------- | -------------------------------------------------------------------- |
+| `GOOGLE_SURUCU`     | `sahte` / `google`  | Canlıda her zaman gerçek istemci kullanılır                          |
 | `YAPAY_ZEKA_SURUCU` | `sablon` / `claude` | `claude` için `ANTHROPIC_API_KEY` gerekir; hata olursa şablona düşer |
 
 ## Ön yüz

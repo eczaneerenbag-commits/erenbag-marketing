@@ -10,17 +10,24 @@ Temel kural: **işletmenin onayı olmadan Google'a hiçbir şey yayınlanmaz.** 
 
 ## Teknoloji
 
-| Katman | Seçim |
-|---|---|
-| Sunucu | PHP **8.4**, Laravel 13, MySQL 8 (yerelde SQLite), Redis (kuyruk + önbellek) |
-| Yönetim | Filament 5 |
-| Ön yüz | Inertia 3 + Vue 3.5 + TypeScript, Tailwind 4 |
-| Giriş | Fortify (2 adımlı doğrulama, geçiş anahtarı), yalnızca davetle kayıt |
-| Google | Business Profile API'leri (OAuth `business.manage`) |
-| Yapay zekâ | Anthropic Messages API (yanıt taslakları; anahtar yoksa şablon yazar) |
-| Test | Pest 5, PHPStan seviye 7, Pint, vue-tsc |
+| Katman     | Seçim                                                                        |
+| ---------- | ---------------------------------------------------------------------------- |
+| Sunucu     | PHP **8.4**, Laravel 13, MySQL 8 (yerelde SQLite), Redis (kuyruk + önbellek) |
+| Yönetim    | Filament 5                                                                   |
+| Ön yüz     | Inertia 3 + Vue 3.5 + TypeScript, Tailwind 4                                 |
+| Giriş      | Fortify (2 adımlı doğrulama, geçiş anahtarı), yalnızca davetle kayıt         |
+| Google     | Business Profile API'leri (OAuth `business.manage`)                          |
+| Yapay zekâ | Anthropic Messages API (yanıt taslakları; anahtar yoksa şablon yazar)        |
+| Test       | Pest 5, PHPStan seviye 7, Pint, vue-tsc                                      |
 
 Mimari ayrıntılar: [docs/MIMARI.md](docs/MIMARI.md)
+
+## Kısa video (Shorts) araçları
+
+- **Müşteri paneli → Kısa video** (`/panel/kisa-video`): işletme kendi Google puanından, yorumlarından ve görüntülenme sayısından 9:16 markalı video üretip MP4 indirir. Şablonlar: Müşteri yorumu, Duyuru / kampanya, Rakamlarla biz.
+- **Shorts stüdyosu** (ajans için, `araclar/shorts-studyosu/`): Bağbot'un kendi tanıtım videoları (Yorum alarmı, Önce / sonra, 3 ipucu, Rakamı tahmin et), sosyal medya planındaki 8 hazır senaryo, kendi videona kapak + Türkçe altyazı + son kart. Derleme: `npm run studyo:derle` → `araclar/shorts-studyosu/dist/shorts-studyosu.html` (tek dosya; tarayıcıda çift tıklayıp açılır).
+- Her ikisi de aynı motoru kullanır: `resources/js/lib/shorts/` (`motor.ts` kareleri çizer, `disari.ts` WebCodecs ile MP4'e yazar). Video sunucuya gönderilmez. Güvenli alan Meta'nın 2026 kuralına göredir: üstten %14, alttan %35, yanlardan %6 boş.
+- Teklif formu reklam linklerindeki `utm_*` parametrelerini kaydeder; yönetim panelinde **Teklif talepleri → Kaynak** sütununda görünür.
 
 ## Yerelde çalıştırma (Windows + Herd)
 
@@ -41,11 +48,11 @@ Herd siteyi `http://erenbag-marketing.test` adresinde açar. Geliştirirken `npm
 
 Demo girişleri (yalnız yerel, `DemoSeeder`):
 
-| Rol | E-posta | Şifre | Nereye |
-|---|---|---|---|
-| İşletme sahibi | sahip@ornek.test | parola | `/panel` |
-| Tam yönetici | yonetici@ornek.test | parola | `/yonetim` |
-| Ajans ekibi | ekip@ornek.test | parola | `/yonetim` |
+| Rol            | E-posta             | Şifre  | Nereye     |
+| -------------- | ------------------- | ------ | ---------- |
+| İşletme sahibi | sahip@ornek.test    | parola | `/panel`   |
+| Tam yönetici   | yonetici@ornek.test | parola | `/yonetim` |
+| Ajans ekibi    | ekip@ornek.test     | parola | `/yonetim` |
 
 Yerelde `GOOGLE_SURUCU=sahte` ve `YAPAY_ZEKA_SURUCU=sablon` kalır: Google'a ve Anthropic'e hiçbir istek gitmez, örnek yorumlarla çalışılır. `bagbot:ornek-yorum {isletme-id} {puan}` ile yeni bir sahte yorum düşürülebilir.
 

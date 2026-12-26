@@ -22,6 +22,7 @@ use Illuminate\Support\Carbon;
  * @property string|null $google_linki
  * @property string|null $paket
  * @property string|null $mesaj
+ * @property array<string, string>|null $kaynak
  * @property TeklifDurumu $durum
  * @property int|null $team_id
  * @property string|null $notlar
@@ -41,6 +42,7 @@ class TeklifTalebi extends Model
         return [
             'durum' => TeklifDurumu::class,
             'kvkk_onay_at' => 'datetime',
+            'kaynak' => 'array',
         ];
     }
 
@@ -48,5 +50,14 @@ class TeklifTalebi extends Model
     public function team(): BelongsTo
     {
         return $this->belongsTo(Team::class);
+    }
+
+    /** "instagram / reklam · lead-afyon-ocak27 · yorum-alarmi-v2" */
+    public function kaynakEtiketi(): string
+    {
+        $k = (array) $this->kaynak;
+        $bas = implode(' / ', array_filter([$k['utm_source'] ?? null, $k['utm_medium'] ?? null]));
+
+        return implode(' · ', array_filter([$bas, $k['utm_campaign'] ?? null, $k['utm_content'] ?? null])) ?: 'doğrudan';
     }
 }

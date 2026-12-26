@@ -137,24 +137,24 @@ deploy ALL=NOPASSWD: /usr/bin/systemctl reload php8.4-fpm
 ## 6. GitHub'dan otomatik yayın
 
 1. Sunucuda `deploy` için yalnız yayına özel anahtar üret: `ssh-keygen -t ed25519 -f ~/gh-deploy -N ""`, açık anahtarı `~/.ssh/authorized_keys`'e ekle.
-2. GitHub → depo → *Settings → Environments* → `canli` ortamını oluştur (isteğe bağlı: onay gereksin).
-3. *Settings → Secrets and variables → Actions*: `SUNUCU_HOST`, `SUNUCU_KULLANICI` (deploy), `SUNUCU_SSH_ANAHTARI` (gh-deploy özel anahtarı), `SUNUCU_SSH_PORT`, `UYGULAMA_URL`.
+2. GitHub → depo → _Settings → Environments_ → `canli` ortamını oluştur (isteğe bağlı: onay gereksin).
+3. _Settings → Secrets and variables → Actions_: `SUNUCU_HOST`, `SUNUCU_KULLANICI` (deploy), `SUNUCU_SSH_ANAHTARI` (gh-deploy özel anahtarı), `SUNUCU_SSH_PORT`, `UYGULAMA_URL`.
 4. `main`'e push → `testler` geçer → `yayina-al` paketi yükler, migrate eder, `guncel` linkini değiştirir, `/up` sağlık kontrolü başarısızsa önceki sürüme döner.
 
 ## 7. E-posta (Amazon SES)
 
-1. SES'te `erenbag-marketing.com` alan adını doğrula, *production access* iste.
+1. SES'te `erenbag-marketing.com` alan adını doğrula, _production access_ iste.
 2. DNS kayıtları:
-   - **SPF**: `v=spf1 include:amazonses.com ~all`
-   - **DKIM**: SES'in verdiği 3 CNAME kaydı
-   - **DMARC**: `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:dmarc@erenbag-marketing.com`
-   - Özel MAIL FROM alt alanı (ör. `bounce.erenbag-marketing.com`) için MX + SPF.
+    - **SPF**: `v=spf1 include:amazonses.com ~all`
+    - **DKIM**: SES'in verdiği 3 CNAME kaydı
+    - **DMARC**: `_dmarc` TXT `v=DMARC1; p=quarantine; rua=mailto:dmarc@erenbag-marketing.com`
+    - Özel MAIL FROM alt alanı (ör. `bounce.erenbag-marketing.com`) için MX + SPF.
 3. IAM'de yalnız `ses:SendRawEmail` yetkili kullanıcı oluştur, anahtarını `.env`'e yaz.
 
 ## 8. Google Business Profile API
 
 1. Google Cloud'da proje aç, **OAuth izin ekranı**nı (External) doldur: uygulama adı Bağbot, gizlilik politikası `https://erenbag-marketing.com/yasal/gizlilik`, hizmet koşulları `/yasal/kullanim`.
-2. *Business Profile APIs* erişim başvurusunu yap (Google'ın başvuru formu; onay birkaç gün–birkaç hafta sürebilir). Onaydan sonra şu API'leri etkinleştir: My Business Account Management, My Business Business Information, Business Profile Performance, ve yorum/gönderi için Google My Business API (v4).
+2. _Business Profile APIs_ erişim başvurusunu yap (Google'ın başvuru formu; onay birkaç gün–birkaç hafta sürebilir). Onaydan sonra şu API'leri etkinleştir: My Business Account Management, My Business Business Information, Business Profile Performance, ve yorum/gönderi için Google My Business API (v4).
 3. OAuth istemcisi (Web): yönlendirme adresi `https://erenbag-marketing.com/panel/google/donus`.
 4. Kapsam: `https://www.googleapis.com/auth/business.manage`. Hassas kapsam olduğu için uygulama doğrulaması istenir; doğrulama bitene kadar en fazla 100 test kullanıcısı eklenebilir.
 

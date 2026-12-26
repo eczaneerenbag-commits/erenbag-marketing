@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="tr">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Bağbot Shorts stüdyosu</title>
+        <meta
+            name="claude:search"
+            content="Tarayıcıda çalışan dikey kısa video üreticisi: hazır şablon ve senaryolardan markalı 9:16 Reels, YouTube Shorts ve TikTok videosu yapıp MP4 indirirsin. Kendi videona kapak, Türkçe altyazı ve son kart ekleyebilirsin. Koyu menekşe arayüz, solda form, sağda telefon önizlemesi."
+        />
+        <style>
+            /*FONTLAR*/
+            :root {
+                --gece: #0f0e22;
+                --kart: #1a1838;
+                --kart2: #23204a;
+                --cizgi: rgba(255, 255, 255, 0.1);
+                --metin: #f7f6fb;
+                --soluk: #a9a6c8;
+                --menekse: #6c5cff;
+                --menekse-acik: #a99fff;
+                --mercan: #ff7759;
+                --basari: #2bb673;
+            }
+            * {
+                box-sizing: border-box;
+            }
+            html,
+            body {
+                margin: 0;
+                background: var(--gece);
+                color: var(--metin);
+                font:
+                    15px/1.45 'Inter Variable',
+                    system-ui,
+                    sans-serif;
+            }
+            h1,
+            h2,
+            .gosterge {
+                font-family: 'Space Grotesk', sans-serif;
+                letter-spacing: -0.01em;
+            }
+            button,
+            input,
+            select,
+            textarea {
+                font: inherit;
+                color: inherit;
+            }
+            .ust {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                padding: 16px 24px;
+                border-bottom: 1px solid var(--cizgi);
+            }
+            .ust h1 {
+                font-size: 19px;
+                margin: 0;
+            }
+            .ust h1 span {
+                color: var(--mercan);
+            }
+            .ust p {
+                margin: 0;
+                color: var(--soluk);
+                font-size: 13px;
+            }
+            .ust .bilgi {
+                margin-left: auto;
+                text-align: right;
+            }
+            .sekmeler {
+                display: flex;
+                gap: 6px;
+                padding: 14px 24px 0;
+            }
+            .sekmeler button {
+                border: 1px solid var(--cizgi);
+                background: transparent;
+                padding: 9px 16px;
+                border-radius: 999px;
+                cursor: pointer;
+                color: var(--soluk);
+                font-weight: 600;
+            }
+            .sekmeler button[aria-selected='true'] {
+                background: var(--menekse);
+                border-color: var(--menekse);
+                color: #fff;
+            }
+            main {
+                display: grid;
+                grid-template-columns: minmax(330px, 440px) 1fr;
+                gap: 24px;
+                padding: 18px 24px 40px;
+                align-items: start;
+            }
+            @media (max-width: 860px) {
+                main {
+                    grid-template-columns: 1fr;
+                }
+                .sahne {
+                    position: static !important;
+                }
+            }
+            .panel {
+                background: var(--kart);
+                border: 1px solid var(--cizgi);
+                border-radius: 18px;
+                padding: 18px;
+                display: grid;
+                gap: 16px;
+            }
+            .panel h2 {
+                font-size: 15px;
+                margin: 0;
+                color: var(--menekse-acik);
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+            .grup {
+                margin: 6px 0 0;
+                font-size: 12px;
+                color: var(--soluk);
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+            }
+            #sablonlar {
+                display: grid;
+                gap: 8px;
+            }
+            .sablon {
+                text-align: left;
+                display: grid;
+                gap: 2px;
+                padding: 11px 13px;
+                border-radius: 12px;
+                border: 1px solid var(--cizgi);
+                background: var(--kart2);
+                cursor: pointer;
+            }
+            .sablon span {
+                color: var(--soluk);
+                font-size: 13px;
+            }
+            .sablon[aria-pressed='true'] {
+                border-color: var(--menekse);
+                box-shadow: 0 0 0 2px rgba(108, 92, 255, 0.35) inset;
+            }
+            .alan {
+                display: grid;
+                gap: 5px;
+            }
+            .alan > span {
+                font-size: 13px;
+                color: var(--soluk);
+                font-weight: 600;
+            }
+            input[type='text'],
+            input[type='number'],
+            select,
+            textarea {
+                width: 100%;
+                padding: 10px 12px;
+                border-radius: 10px;
+                border: 1px solid var(--cizgi);
+                background: #12102a;
+                outline: none;
+            }
+            input:focus,
+            select:focus,
+            textarea:focus {
+                border-color: var(--menekse);
+            }
+            textarea {
+                resize: vertical;
+            }
+            .iki {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+            .satir {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+            .kutu-etiket {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                font-size: 14px;
+                cursor: pointer;
+            }
+            input[type='color'] {
+                width: 44px;
+                height: 38px;
+                border: 1px solid var(--cizgi);
+                border-radius: 10px;
+                background: none;
+                padding: 2px;
+            }
+            .dugme {
+                border: 0;
+                border-radius: 999px;
+                padding: 11px 18px;
+                font-weight: 700;
+                cursor: pointer;
+                background: var(--kart2);
+                border: 1px solid var(--cizgi);
+            }
+            .dugme.ana {
+                background: var(--mercan);
+                border-color: var(--mercan);
+                color: #fff;
+            }
+            .dugme.menekse {
+                background: var(--menekse);
+                border-color: var(--menekse);
+                color: #fff;
+            }
+            .dugme:disabled {
+                opacity: 0.5;
+                cursor: wait;
+            }
+            .kucuk {
+                font-size: 12.5px;
+                color: var(--soluk);
+                margin: 0;
+            }
+            .sahne {
+                position: sticky;
+                top: 16px;
+                display: grid;
+                justify-items: center;
+                gap: 12px;
+            }
+            .cerceve {
+                width: min(380px, 100%);
+                aspect-ratio: 9 / 16;
+                border-radius: 26px;
+                overflow: hidden;
+                border: 1px solid var(--cizgi);
+                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+                background: #000;
+            }
+            #onizleme {
+                width: 100%;
+                height: 100%;
+                display: block;
+            }
+            .oynatici {
+                width: min(380px, 100%);
+                display: grid;
+                grid-template-columns: auto 1fr auto;
+                gap: 10px;
+                align-items: center;
+            }
+            input[type='range'] {
+                width: 100%;
+                accent-color: var(--menekse);
+            }
+            .cikis {
+                width: min(380px, 100%);
+                display: grid;
+                gap: 10px;
+            }
+            #ilerleme {
+                display: grid;
+                gap: 6px;
+            }
+            progress {
+                width: 100%;
+                height: 8px;
+                accent-color: var(--mercan);
+            }
+            #mesaj {
+                padding: 10px 12px;
+                border-radius: 12px;
+                font-size: 14px;
+                background: rgba(43, 182, 115, 0.14);
+                color: #8fe3b9;
+            }
+            #mesaj[data-tur='hata'] {
+                background: rgba(255, 119, 89, 0.15);
+                color: #ffb3a3;
+            }
+            code {
+                background: #12102a;
+                padding: 1px 5px;
+                border-radius: 5px;
+                font-size: 12.5px;
+            }
+            [hidden] {
+                display: none !important;
+            }
+        </style>
+    </head>
+    <body>
+        <header class="ust">
+            <svg
+                width="34"
+                height="34"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+            >
+                <path
+                    d="M50 26V12"
+                    stroke="#fff"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                />
+                <circle cx="50" cy="9" r="8" fill="#FF7759" />
+                <rect
+                    x="10"
+                    y="26"
+                    width="80"
+                    height="64"
+                    rx="22"
+                    fill="#6C5CFF"
+                />
+                <ellipse cx="35" cy="56" rx="8" ry="9" fill="#fff" />
+                <ellipse cx="65" cy="56" rx="8" ry="9" fill="#fff" />
+            </svg>
+            <div>
+                <h1>Bağbot Shorts stüdyosu<span>.</span></h1>
+                <p>Reels, YouTube Shorts ve TikTok için markalı dikey video</p>
+            </div>
+            <div class="bilgi">
+                <p id="fps"></p>
+                <p>Videolar bu bilgisayarda üretilir, hiçbir yere yüklenmez.</p>
+            </div>
+        </header>
+
+        <nav class="sekmeler" role="tablist">
+            <button type="button" role="tab" data-sekme="sablon">
+                Şablondan video
+            </button>
+            <button type="button" role="tab" data-sekme="video">
+                Kendi videon: kapak + altyazı
+            </button>
+        </nav>
+
+        <main>
+            <div>
+                <section class="panel" id="panel-sablon">
+                    <div class="alan">
+                        <span
+                            >Hazır senaryolar (sosyal medya planındaki ilk 8
+                            video)</span
+                        ><select id="senaryo"></select>
+                    </div>
+                    <h2>Şablon</h2>
+                    <div id="sablonlar"></div>
+                    <div class="satir" style="justify-content: space-between">
+                        <h2>Metinler</h2>
+                        <button type="button" class="dugme" id="sifirla">
+                            Örnek metne dön
+                        </button>
+                    </div>
+                    <div id="alanlar" style="display: grid; gap: 12px"></div>
+                </section>
+
+                <section class="panel" id="panel-video" hidden>
+                    <div class="alan">
+                        <span
+                            >Video dosyası (telefonla çekilmiş dikey video en
+                            iyisi)</span
+                        ><input type="file" id="video-dosya" accept="video/*" />
+                        <p class="kucuk" id="video-bilgi">
+                            Yatay videonun ortası 9:16 olarak kırpılır.
+                        </p>
+                    </div>
+                    <h2>Kapak (ilk saniyeler)</h2>
+                    <label class="alan"
+                        ><span>Kapak başlığı</span
+                        ><input type="text" id="kapak-baslik"
+                    /></label>
+                    <div class="iki">
+                        <label class="alan"
+                            ><span>Üst etiket</span
+                            ><input type="text" id="kapak-alt"
+                        /></label>
+                        <label class="alan"
+                            ><span>Kapak süresi (sn)</span
+                            ><input
+                                type="number"
+                                id="kapak-sure"
+                                min="0"
+                                max="6"
+                                step="0.5"
+                        /></label>
+                    </div>
+                    <h2>Altyazı</h2>
+                    <label class="alan"
+                        ><span>Konuşma metni (otomatik bölmek için)</span
+                        ><textarea
+                            id="konusma"
+                            rows="3"
+                            placeholder="Videoda söylenenleri buraya yaz; “Otomatik böl” videonun süresine yayar."
+                        ></textarea>
+                    </label>
+                    <div class="satir">
+                        <button
+                            type="button"
+                            class="menekse dugme"
+                            id="otomatik"
+                        >
+                            Otomatik böl</button
+                        ><label class="kutu-etiket"
+                            ><input type="checkbox" id="buyuk-altyazi" /> Büyük
+                            altyazı</label
+                        >
+                    </div>
+                    <label class="alan"
+                        ><span
+                            >Altyazı satırları: <code>1.5-4 Metin</code> ya da
+                            SRT yapıştır</span
+                        ><textarea
+                            id="altyazi"
+                            rows="7"
+                            placeholder="0.5-3 Merhaba, ben Ayşe.&#10;3-6.2 Sandıklı’da kafe işletiyorum."
+                        ></textarea>
+                    </label>
+                    <div class="satir" style="justify-content: space-between">
+                        <p class="kucuk" id="altyazi-sayi"></p>
+                        <button type="button" class="dugme" id="srt">
+                            SRT indir
+                        </button>
+                    </div>
+                    <h2>Son kart</h2>
+                    <label class="alan"
+                        ><span>Başlık</span><input type="text" id="son-baslik"
+                    /></label>
+                    <div class="iki">
+                        <label class="alan"
+                            ><span>Düğme</span
+                            ><input type="text" id="son-dugme"
+                        /></label>
+                        <label class="alan"
+                            ><span>Süre (sn)</span
+                            ><input
+                                type="number"
+                                id="son-sure"
+                                min="0"
+                                max="8"
+                                step="0.5"
+                        /></label>
+                    </div>
+                    <label class="alan"
+                        ><span>Alt satır</span
+                        ><input type="text" id="son-adres"
+                    /></label>
+                </section>
+
+                <section class="panel" style="margin-top: 16px">
+                    <h2>Marka</h2>
+                    <div class="satir">
+                        <label class="alan" style="flex: 0"
+                            ><span>Renk</span><input type="color" id="vurgu"
+                        /></label>
+                        <label class="alan" style="flex: 1"
+                            ><span>Alt imza</span><input type="text" id="imza"
+                        /></label>
+                    </div>
+                    <div class="satir">
+                        <label class="alan" style="flex: 1"
+                            ><span>Logo (isteğe bağlı, kare PNG)</span
+                            ><input type="file" id="logo" accept="image/*"
+                        /></label>
+                        <button type="button" class="dugme" id="logo-kaldir">
+                            Logoyu kaldır
+                        </button>
+                    </div>
+                    <label class="kutu-etiket"
+                        ><input type="checkbox" id="filigran" /> “Bağbot ile
+                        hazırlandı” etiketi</label
+                    >
+                    <label class="alan"
+                        ><span
+                            >Kreatif kodu (dosya adı ve
+                            <code>utm_content</code>)</span
+                        ><input
+                            type="text"
+                            id="kreatif"
+                            placeholder="yorum-alarmi-v2"
+                    /></label>
+                </section>
+            </div>
+
+            <div class="sahne">
+                <div class="cerceve"><canvas id="onizleme"></canvas></div>
+                <div class="oynatici">
+                    <button type="button" class="dugme" id="oynat">
+                        Durdur
+                    </button>
+                    <input
+                        type="range"
+                        id="zaman"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        aria-label="Zaman"
+                    />
+                    <span class="kucuk" id="zaman-yazi"></span>
+                </div>
+                <label class="kutu-etiket"
+                    ><input type="checkbox" id="guvenli" /> Güvenli alanı göster
+                    (Instagram, TikTok ve YouTube arayüzü)</label
+                >
+                <div class="cikis">
+                    <div class="satir" style="justify-content: center">
+                        <button type="button" class="ana disari dugme" id="mp4">
+                            MP4 indir
+                        </button>
+                        <button type="button" class="disari dugme" id="kapak">
+                            Kapak görseli (PNG)
+                        </button>
+                        <button
+                            type="button"
+                            class="ana disari dugme"
+                            id="video-kaydet"
+                        >
+                            Videoyu kaydet
+                        </button>
+                        <button type="button" class="dugme" id="iptal" hidden>
+                            İptal
+                        </button>
+                    </div>
+                    <div id="ilerleme" hidden>
+                        <progress
+                            id="ilerleme-cubuk"
+                            max="1"
+                            value="0"
+                        ></progress>
+                        <p class="kucuk" id="ilerleme-yazi"></p>
+                    </div>
+                    <p id="mesaj" hidden></p>
+                    <p class="kucuk">
+                        Müzik eklenmez: telifsiz müziği Instagram, TikTok ya da
+                        YouTube’un kendi kütüphanesinden yüklerken seç. Gerçek
+                        müşteri verisi kullanıyorsan yazılı izin al.
+                    </p>
+                </div>
+            </div>
+        </main>
+        <video id="kaynak-video" playsinline muted hidden></video>
+        <!--BETIK-->
+    </body>
+</html>

@@ -28,8 +28,9 @@ class TeklifController extends Controller
 
     public function store(TeklifIstegi $istek): RedirectResponse
     {
-        $veri = $istek->safe()->except(['kvkk', 'web_adresi']);
-        $talep = TeklifTalebi::create([...$veri, 'kvkk_onay_at' => now()]);
+        $veri = $istek->safe()->except(['kvkk', 'web_adresi', 'kaynak']);
+        $kaynak = array_filter((array) $istek->validated('kaynak', []), fn ($v) => is_string($v) && $v !== '');
+        $talep = TeklifTalebi::create([...$veri, 'kaynak' => $kaynak ?: null, 'kvkk_onay_at' => now()]);
         OnayKaydi::kaydet(['kvkk_aydinlatma'], null, $talep->id, $talep->eposta);
 
         $tur = $talep->tur === 'analiz' ? 'Ücretsiz profil analizi' : 'Teklif';
@@ -41,6 +42,7 @@ class TeklifController extends Controller
                 $talep->paket ? '**Paket:** '.config('site.paketler')[$talep->paket] : null,
                 $talep->google_linki ? "**Google profili:** {$talep->google_linki}" : null,
                 $talep->mesaj ? "**Mesaj:** {$talep->mesaj}" : null,
+                $talep->kaynak ? '**Kaynak:** '.$talep->kaynakEtiketi() : null,
             ])),
             url(config('site.admin_yolu').'/teklif-talepleri/'.$talep->id),
         ));

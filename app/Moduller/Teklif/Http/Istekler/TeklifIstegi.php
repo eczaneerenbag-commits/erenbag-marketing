@@ -28,6 +28,8 @@ class TeklifIstegi extends FormRequest
             'mesaj' => ['nullable', 'string', 'max:2000'],
             'kvkk' => ['accepted'],
             'web_adresi' => ['prohibited'], // bot tuzağı: görünmez alan
+            'kaynak' => ['nullable', 'array:utm_source,utm_medium,utm_campaign,utm_content'],
+            'kaynak.*' => ['nullable', 'string', 'max:100'],
         ];
     }
 

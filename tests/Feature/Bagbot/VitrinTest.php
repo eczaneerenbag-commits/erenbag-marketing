@@ -67,3 +67,23 @@ test('bot tuzağını dolduran form reddedilir', function () {
 test('olmayan sayfa marka hata sayfasını gösterir', function () {
     $this->get('/boyle-bir-sayfa-yok')->assertNotFound();
 });
+
+test('teklif talebi reklam kaynağını (UTM) kaydeder', function () {
+    Notification::fake();
+
+    $this->post(route('vitrin.teklif.gonder'), [
+        'tur' => 'analiz', 'ad' => 'Mehmet Usta', 'isletme_adi' => 'Usta Tadilat', 'telefon' => '0532 000 00 00', 'kvkk' => '1',
+        'kaynak' => ['utm_source' => 'instagram', 'utm_medium' => 'reklam', 'utm_campaign' => 'lead-afyon-ocak27', 'utm_content' => 'yorum-alarmi-v2'],
+    ])->assertSessionHasNoErrors();
+
+    $talep = TeklifTalebi::sole();
+    expect($talep->kaynak['utm_content'])->toBe('yorum-alarmi-v2')
+        ->and($talep->kaynakEtiketi())->toBe('instagram / reklam · lead-afyon-ocak27 · yorum-alarmi-v2');
+});
+
+test('kaynak alanına bilinmeyen anahtar eklenemez', function () {
+    $this->post(route('vitrin.teklif.gonder'), [
+        'tur' => 'analiz', 'ad' => 'Bot', 'isletme_adi' => 'X', 'telefon' => '0532 000 00 00', 'kvkk' => '1',
+        'kaynak' => ['utm_source' => 'x', 'zararli' => '<script>'],
+    ])->assertSessionHasErrors('kaynak');
+});

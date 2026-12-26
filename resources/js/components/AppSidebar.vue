@@ -2,6 +2,7 @@
 import { Link, usePage } from '@inertiajs/vue3';
 import {
     BarChart3,
+    Clapperboard,
     CreditCard,
     ExternalLink,
     Images,
@@ -48,6 +49,7 @@ const ana = computed(() => [
         ikon: Images,
         sayi: isletme.value?.bekleyen.icerik,
     },
+    { ad: 'Kısa video', href: '/panel/kisa-video', ikon: Clapperboard },
     { ad: 'Raporlar', href: '/panel/raporlar', ikon: BarChart3 },
     { ad: 'Standlar', href: '/panel/standlar', ikon: QrCode },
 ]);

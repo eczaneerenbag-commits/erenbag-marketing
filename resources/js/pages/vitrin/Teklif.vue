@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { Link, useForm, usePage } from '@inertiajs/vue3';
+import { kaynak } from '@/lib/kaynak';
 import { CheckCircle2, Clock, Phone, ShieldCheck } from '@lucide/vue';
 import { computed } from 'vue';
 import BagbotIkon from '@/components/marka/BagbotIkon.vue';
@@ -34,6 +35,7 @@ const form = useForm({
     mesaj: '',
     kvkk: false,
     web_adresi: '',
+    kaynak: kaynak(),
 });
 
 function gonder() {
